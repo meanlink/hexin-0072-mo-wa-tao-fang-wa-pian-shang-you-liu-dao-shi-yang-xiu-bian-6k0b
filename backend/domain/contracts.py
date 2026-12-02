@@ -17,3 +17,7 @@ class Profile(BaseModel):
 class TrimTag(BaseModel):
     tile_code:Code
     trim_tag:Code
+
+
+class WithdrawProfile(BaseModel):
+    endpoint:Literal["near","far"]

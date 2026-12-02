@@ -3,7 +3,7 @@ from fastapi import APIRouter,Depends
 from core.access import allow
 from core.db import transaction
 from domain import reads,scans,tiles,trials,trimming
-from domain.contracts import ChannelEntry,Code,Profile,TrimTag
+from domain.contracts import ChannelEntry,Code,Profile,TrimTag,WithdrawProfile
 
 router=APIRouter()
 
@@ -30,6 +30,12 @@ def report(key:int,_=Depends(allow())):
 def scan(key:int,body:Profile,user=Depends(allow("operator","admin"))):
     with transaction() as conn:
         return scans.record(conn,key,body,user["id"])
+
+
+@router.post("/groove-trials/{key}/withdraw",status_code=200)
+def withdraw(key:int,body:WithdrawProfile,user=Depends(allow("operator","admin"))):
+    with transaction() as conn:
+        return scans.withdraw(conn,key,body.endpoint,user["id"])
 
 
 @router.post("/groove-trials/{key}/assess",status_code=202)
